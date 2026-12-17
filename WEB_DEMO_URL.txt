@@ -1,0 +1,13 @@
+STATUS: NOT VERIFIED / DEPLOY_BLOCKED (publikasi belum dilakukan)
+
+Alasan:
+- Belum ada persetujuan eksplisit pengguna untuk mempublikasikan repository sebagai public dan mengaktifkan GitHub Pages.
+- Autentikasi/push/deploy Pages tidak dijalankan pada tahap ini (menghindari tindakan tanpa izin/kebijakan akun).
+- URL akan diisi hanya setelah deploy GitHub Pages benar-benar aktif dan diuji tanpa login.
+
+Cara verifikasi saat izin tersedia:
+1. Pastikan `docs/` berisi index.html/style.css/script.js/data.csv (sudah disiapkan; `app.js` lama tidak direferensikan).
+2. Commit+push ke GitHub (hanya setelah izin eksplisit & audit bersih).
+3. Aktifkan Settings -> Pages -> Deploy from branch -> main /docs.
+4. Buka URL Pages di jendela privat/incognito dan uji: tampil 30 data, hitung skor, ranking, cari, status INVALID/DATA_INCOMPLETE.
+5. Ganti isi file ini dengan URL final yang teruji.

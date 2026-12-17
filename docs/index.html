@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K04 — Pemantauan &amp; Distribusi Air Bersih</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">K04 — Simulasi UAS</p>
+    <h1>Pemantauan &amp; Distribusi Air Bersih</h1>
+    <p class="lead">Demo statis dengan logika yang sama seperti <code>main.cpp</code>: 30 data sintetis seed 42, validasi, M1/M2/S, ranking, pencarian, CRUD, dan undo.</p>
+    <p class="notice">Data fiktif. Indeks kualitas bukan hasil lab/standar air minum. Berjalan di browser tanpa backend; bukan eksekusi biner C++.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Kontrol</h2>
+      <div class="actions">
+        <button id="btnLoad" class="primary">Muat data.csv</button>
+        <button id="btnTampil">Tampilkan Data</button>
+        <button id="btnHitung" class="primary">Hitung Skor</button>
+        <button id="btnRanking">Ranking</button>
+        <button id="btnReset">Reset Dataset</button>
+      </div>
+      <label class="file-label">Atau pilih CSV lokal
+        <input id="csvFile" type="file" accept=".csv,text/csv">
+      </label>
+      <p id="statusMsg" class="msg"></p>
+      <p id="countInfo" class="muted"></p>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <h2>Tambah / Ubah / Hapus</h2>
+        <div class="form-grid">
+          <label>ID<input id="f_id" placeholder="K04-31" autocomplete="off"></label>
+          <label>Nama<input id="f_nama" placeholder="Titik_31" autocomplete="off"></label>
+          <label>Volume (L/hari, ≥ 0)<input id="f_volume" type="number" step="any"></label>
+          <label>Indeks kualitas (0–100)<input id="f_kualitas" type="number" step="any"></label>
+          <label>Kontinuitas (jam/hari, 0–24)<input id="f_kontinuitas" type="number" step="any"></label>
+          <label>Kebutuhan (L/hari, ≥ 0)<input id="f_kebutuhan" type="number" step="any"></label>
+          <label>Jarak (km, ≥ 0)<input id="f_jarak" type="number" step="any"></label>
+        </div>
+        <div class="actions">
+          <button id="btnTambah" class="primary">Tambah</button>
+          <button id="btnUbah">Ubah</button>
+          <button id="btnHapus" class="danger">Hapus</button>
+          <button id="btnIsiForm">Muat ke Form</button>
+        </div>
+        <p id="formMsg" class="msg"></p>
+      </section>
+
+      <section class="card">
+        <h2>Cari (Linear Search)</h2>
+        <div class="form-grid">
+          <label>Mode
+            <select id="cariMode">
+              <option value="id">ID</option>
+              <option value="nama">Nama</option>
+            </select>
+          </label>
+          <label>Kunci<input id="cariKey" placeholder="K04-01 atau Titik_1" autocomplete="off"></label>
+        </div>
+        <div class="actions"><button id="btnCari" class="primary">Cari</button></div>
+        <p id="cariHasil" class="msg"></p>
+        <h3>Rumus</h3>
+        <ul class="small">
+          <li>M1 = 0.40·Volume + 0.35·Kualitas + 0.25·Kontinuitas</li>
+          <li>Defisit = max(0, kebutuhan − volume)</li>
+          <li>M2 = 0.45·Kebutuhan + 0.30·Defisit + 0.25·Jarak</li>
+          <li>S = 0.50·M1 + 0.50·M2</li>
+          <li>Normalisasi min–maks pada VALID; max == min → 50; ranking S desc, M1 desc, ID asc.</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <h2>Riwayat &amp; Undo (Stack LIFO)</h2>
+        <div class="actions">
+          <button id="btnRiwayat">Lihat Riwayat</button>
+          <button id="btnUndo">Undo</button>
+        </div>
+        <ol id="riwayatList" class="riwayat"></ol>
+        <p id="riwayatMsg" class="msg"></p>
+      </section>
+
+      <section class="card">
+        <h2>Simpan (tanpa server)</h2>
+        <p class="muted">Berkas diunduh langsung ke perangkat melalui Blob URL.</p>
+        <div class="actions">
+          <button id="btnSimpanCsv" class="primary">Unduh CSV</button>
+          <button id="btnSimpanLaporan">Unduh Laporan</button>
+        </div>
+        <p id="simpanMsg" class="msg"></p>
+      </section>
+    </section>
+
+    <section class="card">
+      <h2>Ranking Prioritas</h2>
+      <div id="rankingBox" class="table-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>Data Record</h2>
+      <div id="dataBox" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <footer class="footer">K04 — C++17 adalah implementasi utama; halaman ini untuk uji antarmuka. Tidak ada commit/publikasi otomatis.</footer>
+  <script src="script.js"></script>
+</body>
+</html>

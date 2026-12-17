@@ -1,0 +1,163 @@
+# Log Eksekusi Ringkas Tahap 10 — 2026-12-16
+
+## Perintah utama
+
+```sh
+cd /workspaces/feim && bash tests/run_stage10.sh 2>&1
+```
+
+Compiler: `g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`.
+
+> `tests/run_stage10.sh` menjalankan bersih build non-sanitizer dan ASan/UBSan untuk generator, aplikasi, serta delapan file test. Log penuh sementara: `/tmp/k04_stage10_run.log`.
+
+## Ringkasan hasil aktual
+
+```text
+== CLEAN BUILD C++17 -Wall -Wextra -pedantic ==
+EXIT:0  (generate_data.cpp)
+EXIT:0  (src/main.cpp + 5 source pendukung)
+EXIT:0  (test_linked_list.cpp)
+EXIT:0  (test_algorithms.cpp)
+EXIT:0  (test_m1.cpp)
+EXIT:0  (test_m2.cpp)
+EXIT:0  (test_dataset.cpp)
+EXIT:0  (test_formula.cpp)
+EXIT:0  (test_stack_filehandling.cpp)
+EXIT:0  (test_integration.cpp)
+
+== SOURCE API CHECK ==
+EXIT:0 (tidak ada std::sort/std::find/std::list/std::stack)
+
+== DATASET REPRODUCIBILITY ==
+EXIT:0
+EXIT:0 (sha256 sebelum=sesudah 0f3cb6303a9958aa6a2af3a61938d197baa75a9823e70ca8f096b4276673473a)
+
+== FUNCTIONAL + REGRESSION TESTS ==
+-- test_linked_list --
+[PASS] empty list
+[PASS] single node insert/update/delete
+[PASS] many nodes + delete head/middle/tail/all
+[PASS] duplicate detect + not found
+[PASS] load CSV 30 rows valid
+[PASS] bad CSV line reported, no partial load (gagal parse baris 3: volume_tersedia tidak valid)
+[PASS] duplicate ID CSV rejected (ID duplikat pada baris 3: K04-01)
+ALL TESTS PASSED
+EXIT:0
+
+-- test_algorithms --
+[PASS] empty data
+[PASS] single element (max==min => 50)
+[PASS] reverse-order input sorted desc
+[PASS] tie-break (S desc, M1 desc, ID asc)
+[PASS] linear search found/not-found (ID & nama)
+[PASS] real CSV 30 records sorted + search
+ALL TESTS PASSED
+EXIT:0
+
+-- test_m1 --
+[PASS] normalize benefit min/max/mid
+[PASS] max==min => 50
+[PASS] per-indicator M1 conversion functions
+[PASS] manual M1 calculation example
+[PASS] boundary values
+[PASS] INVALID/DATA_INCOMPLETE excluded from scoring
+[PASS] unknown/empty required field => DATA_INCOMPLETE (not default number)
+[PASS] internal precision preserved (no premature rounding)
+[PASS] M1 weight total = 100%
+ALL M1 TESTS PASSED
+EXIT:0
+
+-- test_m2 --
+[PASS] defisit = max(0, kebutuhan-volume)
+[PASS] URGENCY normalized as benefit (higher=more urgent)
+[PASS] COST jarak (shorter=higher score)
+[PASS] max==min => 50 for M2 indicators
+[PASS] manual M2 calculation example
+[PASS] boundary values
+[PASS] extreme valid values
+[PASS] empty required field => DATA_INCOMPLETE (no default score)
+[PASS] M2 weight total = 100% (45/30/25)
+[PASS] INVALID/DATA_INCOMPLETE excluded from M2 scoring
+[PASS] division-by-zero safe (max==min) no crash
+[PASS] internal precision preserved
+ALL M2 TESTS PASSED
+EXIT:0
+
+-- test_dataset --
+[PASS] dataset: 30 rows, header/VALID/SYNTHETIC/seed=42
+[PASS] dataset: 30 ID unik K04-01..K04-30 dan semua dalam rentang
+[PASS] dataset: edge rows, tie pair, defisit turunan, variasi sintetis
+ALL DATASET TESTS PASSED
+EXIT:0
+
+-- test_formula --
+[PASS] formula akhir manual: M1=66.75, M2=65.00, S=65.875 -> 65.88
+[PASS] tie-break S desc -> M1 desc -> ID asc
+[PASS] 30 record VALID: skor 0-100 dan S=0.50M1+0.50M2
+ALL FORMULA TESTS PASSED
+EXIT:0
+
+-- test_stack_filehandling --
+[PASS] stack LIFO push/pop/peek/isEmpty
+[PASS] stack overflow check (kapasitas tetap)
+[PASS] save/load CSV round-trip + escaping + presisi Angka
+[PASS] load transaksional: file hilang/kosong/rusak/kolom kurang/quote, data aktif utuh
+[PASS] CSV DATA_INCOMPLETE terbaca + duplikat ditolak tanpa partial load
+[PASS] laporan ranking + alasan non-VALID tersimpan
+ALL STACK/FILE TESTS PASSED
+EXIT:0
+
+-- test_integration --
+[PASS] E2E: 30 record loaded, S=0.50M1+0.50M2, ranking desc
+[PASS] E2E: only VALID enters scoring/ranking
+[PASS] E2E: CRUD + linear search + LIFO stack undo
+[PASS] E2E: save CSV + load CSV round-trip
+[PASS] safe input parsing (non-angka/kosong/ekstra)
+ALL INTEGRATION TESTS PASSED
+EXIT:0
+
+== SANITIZER BUILD ASan+UBSan ==
+EXIT:0  (semua 9 build sanitizer)
+
+== SANITIZER RUN ASan+UBSan ==
+-- san:test_linked_list --   EXIT:0
+-- san:test_algorithms --    EXIT:0
+-- san:test_m1 --            EXIT:0
+-- san:test_m2 --            EXIT:0
+-- san:test_dataset --       EXIT:0
+-- san:test_formula --       EXIT:0
+-- san:test_stack_filehandling -- EXIT:0
+-- san:test_integration --   EXIT:0
+
+== APP E2E NON-SANITIZED ==
+EXIT:0
+EXIT:0 (saved=3389 bytes, report=1577 bytes)
+
+== APP E2E SANITIZED ==
+EXIT:0
+
+== MENU INVALID/EOF ==
+EXIT:0
+EXIT:0
+Pilih menu: Input kosong.
+Pilih menu: Pilihan menu tidak valid.
+EOF terdeteksi. Keluar aman.
+EOF terdeteksi. Keluar aman.
+
+ALL STAGE 10 CHECKS PASSED
+EXIT:0
+```
+
+## Pemeriksaan tambahan
+
+```sh
+grep -niE 'warning:|error:|runtime error:|ERROR: AddressSanitizer|LeakSanitizer' /tmp/k04_stage10_run.log
+```
+
+Hasil: tidak ada kecocokan (`NO_WARNINGS_OR_SANITIZER_ERRORS`).
+
+## Catatan perbaikan
+
+- `src/main.cpp`: `doUndo` diubah dari `void` menjadi `bool`; menu 9/2 hanya menandai skor usang ketika undo benar-benar terjadi. Ini memperbaiki E2E `hitung -> undo kosong -> simpan laporan`.
+- `tests/test_formula.cpp`: ditambahkan include `../src/utils.h` untuk `LoadResult`/`loadCsvToList`.
+- `tests/run_stage10.sh`: pemeriksaan API dibatasi pada `*.cpp`/`*.h` agar tidak membaca string larangan di script itu sendiri.

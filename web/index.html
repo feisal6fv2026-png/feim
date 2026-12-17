@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K04 - Demo Pemantauan & Distribusi Air Bersih</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">K04 — UAS Algoritma Pemrograman (Simulasi)</p>
+    <h1>Pemantauan & Distribusi Air Bersih</h1>
+    <p class="lead">Demo web statis untuk melihat 30 data sintetis, validasi, hitung M1/M2/S, ranking, dan pencarian. <b>Bukan sistem nyata/lab/standar air minum.</b></p>
+    <div class="notice">
+      <b>Batas teknis (jujur):</b> Halaman ini berjalan sebagai HTML/CSS/JavaScript di browser (GitHub Pages statis). Ia <b>bukan</b> eksekusi binary C++17 dan bukan backend. Implementasi algoritma utama yang dinilai ada di source C++17 (<code>src/</code>) dan diuji di Codespaces. Rumus JS diselaraskan dengan C++ dan diuji pada <code>TEST_PARITY.md</code>.
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Kontrol</h2>
+      <div class="actions">
+        <button id="btnCalc" class="primary">Hitung Skor (M1/M2/S)</button>
+        <button id="btnReset">Reset Dataset (30 record, seed 42)</button>
+      </div>
+      <p id="calcMsg" class="msg"></p>
+      <p id="countInfo" class="muted"></p>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <h2>Input / Ubah / Hapus Record</h2>
+        <p class="muted">Validasi: field kosong => <code>DATA_INCOMPLETE</code>. Nilai di luar rentang => <code>INVALID</code>. ID duplikat ditolak. Hanya <code>VALID</code> masuk hitung/ranking.</p>
+        <div class="form-grid">
+          <label>ID<input id="f_id" placeholder="K04-31"></label>
+          <label>Nama<input id="f_nama" placeholder="Titik_31"></label>
+          <label>Volume tersedia (L/hari, >=0)<input id="f_volume" type="number" step="any"></label>
+          <label>Indeks kualitas simulasi (0-100)<input id="f_kualitas" type="number" step="any"></label>
+          <label>Kontinuitas (jam/hari, 0-24)<input id="f_kontinuitas" type="number" step="any"></label>
+          <label>Kebutuhan air (L/hari, >=0)<input id="f_kebutuhan" type="number" step="any"></label>
+          <label>Jarak distribusi (km, >=0)<input id="f_jarak" type="number" step="any"></label>
+        </div>
+        <div class="actions">
+          <button id="btnAdd" class="primary">Tambah</button>
+          <button id="btnUpdate">Ubah (by ID)</button>
+          <button id="btnDelete" class="danger">Hapus (by ID)</button>
+        </div>
+        <div class="inline">
+          <label>Pilih ID untuk dimuat ke form
+            <input id="selectId" placeholder="K04-01">
+          </label>
+          <button id="btnLoad">Muat ke Form</button>
+        </div>
+        <p id="formMsg" class="msg"></p>
+      </section>
+
+      <section class="card">
+        <h2>Pencarian (Linear Search)</h2>
+        <div class="inline">
+          <label>Mode
+            <select id="searchMode"><option value="id">ID</option><option value="nama">Nama</option></select>
+          </label>
+          <label>Kunci<input id="searchKey" placeholder="K04-04 atau Titik_30"></label>
+          <button id="btnSearch" class="primary">Cari</button>
+        </div>
+        <div id="searchResult"></div>
+        <hr>
+        <h3>Rumus (sesuai C++ K04)</h3>
+        <ul class="small">
+          <li>M1 = 0.40*Volume + 0.35*Kualitas + 0.25*Kontinuitas (BENEFIT)</li>
+          <li>Defisit = max(0, kebutuhan - volume)</li>
+          <li>M2 = 0.45*Kebutuhan + 0.30*Defisit + 0.25*Jarak (URGENCY/COST)</li>
+          <li>S = 0.50*M1 + 0.50*M2</li>
+          <li>Normalisasi min-max antar record VALID; max==min => 50. Ranking: S desc, M1 desc, ID asc.</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="card">
+      <h2>Ranking</h2>
+      <div id="rankingBox" class="table-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>Data (30 sintetis)</h2>
+      <div class="table-wrap">
+        <table class="table" id="dataTable">
+          <thead><tr>
+            <th>ID</th><th>Nama</th><th>Vol</th><th>Kualitas</th><th>Kont</th><th>Kebutuhan</th><th>Jarak</th><th>Defisit</th><th>Status</th><th>Alasan</th><th>M1</th><th>M2</th><th>S</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">K04 Simulasi UAS — data sintetis (seed 42). C++17 adalah implementasi utama; demo ini untuk uji antarmuka.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
