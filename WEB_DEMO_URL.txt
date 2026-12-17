@@ -1,8 +1,8 @@
-STATUS: NOT VERIFIED / DEPLOY_BLOCKED (publikasi belum dilakukan)
+STATUS: PUSHED / PAGES NOT ACTIVATED / URL NOT VERIFIED
 
-Alasan:
-- Belum ada persetujuan eksplisit pengguna untuk mempublikasikan repository sebagai public dan mengaktifkan GitHub Pages.
-- Autentikasi/push/deploy Pages tidak dijalankan pada tahap ini (menghindari tindakan tanpa izin/kebijakan akun).
+Bukti:
+- Commit `7a13557 Add K04 C++ simulation, tests, docs, and static web demo` sudah di-push ke `origin/main`.
+- Pengguna menyetujui commit+push; aktivasi GitHub Pages belum diminta/dijalankan.
 - URL akan diisi hanya setelah deploy GitHub Pages benar-benar aktif dan diuji tanpa login.
 
 Cara verifikasi saat izin tersedia:

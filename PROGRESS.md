@@ -165,5 +165,12 @@
 - Perintah/bukti mirror: loop `cmp -s` untuk `index.html`, `style.css`, `script.js`, `data.csv` terhadap `docs/` => empat kali `SAME`; `node --check docs/script.js` EXIT:0; `node -e ...require('/workspaces/feim/docs/script.js')` => `DOCS_PARITY: K04-01 68.98 85.71 52.25 30`.
 - Pemeriksaan path: grep pada `*.html`/`*.css` untuk `src|href="/"`, `http(s)://`, `url(/)` => tidak ada kecocokan; grep `*.js` menemukan hanya `fetch('data.csv', { cache: 'no-store' })` di `script.js` dan `docs/script.js`. Semua aset (`style.css`, `script.js`, `app.js`, `data.csv`) direferensikan relatif; `docs/data.csv` tersedia untuk Pages.
 - Hasil: **PASS lokal** (syntax JS, paritas logika, kesamaan salinan Pages, fallback data). Build C++ tidak diulang pada tahap ini; bukti kompilasi C++ tetap di log sebelumnya.
-- Pengujian browser manual/interaksi sentuh: **NOT RUN** (tidak ada browser/eksekusi UI sungguhan yang dicatat). Publikasi/deploy GitHub Pages: **NOT RUN / PUBLISH_BLOCKED** (tidak ada push/aktivasi Pages tanpa izin eksplisit).
-- Kendala: tidak ada. Tidak ada commit/push/publikasi.
+- Pengujian browser manual/interaksi sentuh: **NOT RUN** (tidak ada browser/eksekusi UI sungguhan yang dicatat). Aktivasi GitHub Pages: **NOT RUN** (belum diaktifkan; pengguna meminta penjelasan cara mengaktifkan, bukan eksekusi deploy).
+- Kendala: tidak ada. Commit/push tercatat di log berikutnya.
+
+## Log Commit & Push (izin eksplisit pengguna)
+- Tanggal: 2026-12-17
+- Aksi: Pengguna menyetujui commit+push semua file dan meminta pengecekan path relatif web. Audit secret non-Markdown: `SECRET_SCAN:NONE`; `git diff --cached --check` hanya melaporkan trailing whitespace yang disengaja pada log mentah/hard-break Markdown.
+- Commit 1: `7a13557 Add K04 C++ simulation, tests, docs, and static web demo` (75 file, 11412 insertions, 1 deletion).
+- Push: `git push origin main` => `2d22932..7a13557  main -> main` (EXIT:0). Remote: `origin https://github.com/feisal6fv2026-png/feim`.
+- Status: commit/push **PASS**. GitHub Pages belum diaktifkan/URL belum diverifikasi; tidak ada perubahan visibility repository.
